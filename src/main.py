@@ -1,4 +1,7 @@
+import json
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
 from paddleocr import PPStructureV3
 
 app = FastAPI()
@@ -28,9 +31,9 @@ def parse_document(file_path: str):
 
         # Visualize the results and save the JSON results
         for res in output:
-            res.print()
+            results.append(res._to_json())
 
-        return ""
+        return JSONResponse(content=jsonable_encoder(results))
         
     except Exception as e:
         return {"status": "error", "message": str(e)}
