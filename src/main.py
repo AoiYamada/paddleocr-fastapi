@@ -2,13 +2,14 @@ import json
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
-from paddleocr import PPStructureV3
+from paddleocr import PaddleOCR
 
 app = FastAPI()
 
-pipeline = PPStructureV3(
+ocr = PaddleOCR(
     use_doc_orientation_classify=False,
-    use_doc_unwarping=False
+    use_doc_unwarping=False,
+    use_textline_orientation=False
 )
 
 @app.get("/")
@@ -26,7 +27,7 @@ def parse_document(file_path: str):
     - Files in /paddle directory (mounted from host)
     """
     try:
-        output = pipeline.predict(input=file_path)
+        output = ocr.predict(input=file_path)
         results = []     
 
         # Visualize the results and save the JSON results
