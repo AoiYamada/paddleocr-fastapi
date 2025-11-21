@@ -1,0 +1,9 @@
+services:
+  paddleocr-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/paddle
+      - ./src:/app
+    restart: unless-stopped
